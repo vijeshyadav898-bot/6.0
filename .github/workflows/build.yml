@@ -33,6 +33,11 @@ jobs:
         run: |
           unzip -q Tatkal_Assistant_6_0_Android_Project.zip -d extracted
 
+      - name: Fix Material3 API opt-in
+        run: |
+          FILE="extracted/Tatkal_Assistant_6_0_Android_Project/app/src/main/java/com/tatkal/assistant/MainActivity.kt"
+          sed -i '1i @file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)' "$FILE"
+
       - name: Build APK
         run: |
           gradle --no-daemon -p extracted/Tatkal_Assistant_6_0_Android_Project :app:assembleDebug --stacktrace
